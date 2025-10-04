@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>জোনাকি র রূপ</title>
+  <style>
+    /* ====== Simple reset ====== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body,#app{height:100%}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:#0b1020;color:#fff}
+
+    /* ====== Layout ====== */
+    .container{min-height:100vh;display:grid;grid-template-columns:1fr 420px;gap:28px;padding:40px;align-items:center}
+
+    /* ====== Rotating background hero ====== */
+    .hero{
+      position:relative;overflow:hidden;border-radius:20px;padding:36px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+    .hero::before{
+      content:"";position:absolute;inset:-30%;background-image:var(--bg-img);background-size:cover;background-position:center;filter:blur(6px) saturate(120%);opacity:.12;transform-origin:center;animation:rotateBg 40s linear infinite;z-index:0;
+    }
+    @keyframes rotateBg{from{transform:rotate(0deg) scale(1.05)}to{transform:rotate(360deg) scale(1.05)}}
+
+    .hero-content{position:relative;z-index:2;display:flex;gap:30px;align-items:center}
+
+    /* ====== Left text area ====== */
+    .info{max-width:740px}
+    h1{font-size:48px;line-height:1;color:#fff;margin-bottom:8px;letter-spacing:0.4px}
+    .sub{color:#cbd5e1;margin-bottom:18px}
+    p{color:#e6eef9;opacity:0.95;margin-bottom:18px}
+
+    /* small stats */
+    .stats{display:flex;gap:12px;margin-top:10px}
+    .stat{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:12px 16px;border-radius:12px;min-width:110px;text-align:center}
+    .stat strong{display:block;font-size:20px}
+    .stat span{font-size:12px;color:#cbd5e1}
+
+    /* ====== Right card with portrait ====== */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:16px;backdrop-filter: blur(4px);box-shadow:0 8px 24px rgba(2,6,23,0.6);display:flex;flex-direction:column;gap:12px;align-items:center}
+    .portrait{width:340px;height:340px;border-radius:14px;overflow:hidden;position:relative;border:3px solid rgba(255,255,255,0.06)}
+    .portrait img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1);transition:transform .9s cubic-bezier(.2,.9,.25,1)}
+    .portrait:hover img{transform:scale(1.05)}
+
+    /* animated caption lines */
+    .caption{width:100%;text-align:center}
+    .caption h3{margin:6px 0;font-size:20px}
+    .caption p{font-size:13px;color:#cbd5e1}
+
+    /* subtle floating cards in background */
+    .float-card{position:absolute;right:18px;top:18px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,0.02);backdrop-filter:blur(4px);transform:translateY(0);animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+    /* fade-in text animations */
+    .fade-up{opacity:0;transform:translateY(10px);animation:fadeUp .9s forwards}
+    .fade-up.delay-1{animation-delay:.15s}
+    .fade-up.delay-2{animation-delay:.3s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    /* responsive */
+    @media (max-width:940px){.container{grid-template-columns:1fr;padding:24px}.portrait{width:260px;height:260px}.hero{padding:24px}}
+    @media (max-width:560px){h1{font-size:30px}.portrait{width:220px;height:220px}}
+
+    /* ====== small utilities ====== */
+    .controls{display:flex;gap:8px;margin-top:10px}
+    .btn{padding:8px 12px;border-radius:10px;border:0;background:linear-gradient(90deg,#ff4d4d,#ff7a6b);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(255,74,74,0.12)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <main class="container">
+      <section class="hero">
+        <div class="float-card">✨ রূপের • সুন্দরী</div>
+        <div class="hero-content">
+          <div class="info">
+            <h1 class="fade-up delay-1">জোনাকি</h1>
+            <div class="sub fade-up delay-2">জোনাকির মত তোমার আলো - এই মেয়েটি দেখতে অপূর্ব ভাল</div>
+            <p class="fade-up" style="animation-delay:.45s;animation-name:fadeUp;">তোকে বন্ধু বলে ডাকতে লাগে গর্ব,
+তোকে ছাড়া আড্ডা মানেই একদম খর্ব।
+তুই আছিস বলেই জীবনটা 🌈 রঙিন,
+বন্ধুত্ব তোর সাথে হোক অমলিন।
+            </p>
+
+            <div class="stats fade-up" style="animation-delay:.6s">
+              <div class="stat"><strong>০১</strong><span>জন্ম দিন</span></div>
+              <div class="stat"><strong>১০</strong><span>জন্ম মাস</span></div>
+              <div class="stat"><strong>২০১০</strong><span>জন্ম বছর</span></div>
+            </div>
+
+            <div class="controls fade-up" style="animation-delay:.85s">
+              <button class="btn" onclick="document.getElementById('portrait').scrollIntoView({behavior:'smooth'})">View Portrait</button>
+              <button class="btn ghost" onclick="toggleBgRotation()">Toggle bg rotate</button>
+            </div>
+
+          </div>
+
+          <aside class="card" aria-hidden="false">
+            <div id="portrait" class="portrait" title="Replace the image by editing the HTML">
+              <!--
+                Replace the URL below (the src) with the image you'd like to use.
+                Suggested freely-licensed image (Wikimedia Commons):
+                https://upload.wikimedia.org/wikipedia/commons/1/1e/Virat_Kohli_portrait.jpg
+
+                If you want to host locally, put the file next to this HTML and use: src="./virat.jpg"
+              -->
+              <img id="portraitImg" src="https://scontent.fccu9-1.fna.fbcdn.net/v/t39.30808-6/556743521_122133276308930161_5246460255967827303_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=104&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=tS_8bhw1oPcQ7kNvwHhWfIa&_nc_oc=Adn2z5CYUx92mZqfPsYdiHr16Tyx94uU2vAdswPwG2TADL4PAzDtp2TlugzdPbaWgdGDRWdvRK4AHGWj7DRinfkt&_nc_zt=23&_nc_ht=scontent.fccu9-1.fna&_nc_gid=yn2YcmPQvXU1Ipc474qb6Q&oh=00_AfdZC_x2JUUj0_6Kn6LFCOEwUyUigtMH-DO3q4xvnYixGw&oe=68E67A4D" alt="JONAKI portrait">
+            </div>
+
+            <div class="caption">
+              <h3>Virat Kohli</h3>
+              <p>Right-handed batter • Former India captain • Padma Shri awardee</p>
+            </div>
+
+            <div style="width:100%;display:flex;gap:8px;justify-content:center">
+              <button class="btn" onclick="openFacebook()">Read more</button>
+              <button class="btn ghost" onclick="downloadCard()">Download image</button>
+            </div>
+
+          </aside>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // small interactivity: toggle the rotating background
+    const heroRoot = document.documentElement;
+    let rotating = true;
+    function toggleBgRotation(){
+      rotating = !rotating;
+      const el = document.querySelector('.hero::before');
+      document.querySelector('.hero').style.setProperty('--bg-img', `url('${document.getElementById('portraitImg').src}')`);
+      document.querySelector('.hero').style.animation = rotating ? 'none' : 'none';
+      document.querySelector('.hero').style.setProperty('--rotate', rotating ? '1' : '0');
+      // simpler visual toggle: change opacity
+      document.querySelector('.hero').querySelector('::before');
+      document.querySelector('.hero').style.transition = 'filter .6s';
+      document.querySelector('.hero').style.filter = rotating? 'saturate(1)' : 'saturate(0.6)';
+    }
+
+    // set initial bg image var
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const img = document.getElementById('portraitImg').src;
+      document.querySelector('.hero').style.setProperty('--bg-img', `url('${img}')`);
+
+      // gentle entrance animations
+      document.querySelectorAll('.fade-up').forEach((el,i)=>{el.style.animationDelay = (i*0.12)+'s'});
+    })
+
+    function openFacebook(){
+      window.open('https://www.facebook.com/profile.php?id=61577904830498')
+    }
+
+    function downloadCard(){
+      // download the portrait image file
+      const link = document.createElement('a');
+      link.href = document.getElementById('portraitImg').src;
+      link.download = 'জোনাকি -portrait.jpg';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+  </script>
+</body>
+</html>
